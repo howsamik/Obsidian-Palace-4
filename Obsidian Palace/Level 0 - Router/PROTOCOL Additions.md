@@ -54,7 +54,7 @@ At about 15 entries, or when [user] says so, file them: each one goes to its hom
 
 ## 2.7 Tags
 
-One or two a file, saying what it is about in a word, and nothing that `kind`, `level` or `status` already says. Use a tag that exists before inventing one: `core` (a standing fact about the Operator) · `registry` (a list whose rows move; `start` prints it at a glance) · `routing` · `rules` · `definitions` · `bin` · `capture` · `meta` (the system itself) · `reasoning` · `build` · `code` · `idea` · `reference`.
+One or two a file, saying what it is about in a word, and nothing that `kind`, `level` or `status` already says. Use a tag that exists before inventing one: `core` (a standing fact about the Operator) · `registry` (a list whose rows move; `start` prints it at a glance, or its names alone with `glance: names` in its front-matter) · `routing` · `rules` · `definitions` · `bin` · `capture` · `meta` (the system itself) · `reasoning` · `build` · `code` · `idea` · `reference`.
 
 ## 2.8 Before a new file — reuse first
 
@@ -68,7 +68,7 @@ A new version is [user]'s call. A round of changes to the core earns one; a sing
 
 ## 2.10 The vault check
 
-`python3 "Level 0 - Router/vault_check.py"`, from the vault's root, tests what is easy to break without noticing: front-matter, rows, links, names, size caps, project layout, old Statuses, SECURITY's check value. It only reads, and prints one line per problem or `OK`. Every command runs it.
+`python3 "Level 0 - Router/vault_check.py"`, from the vault's root, tests what is easy to break without noticing: front-matter, rows, links, names, size caps, project layout, old Statuses, Decisions that stopped while the project went on, SECURITY's check value. It only reads, and prints one line per problem or `OK`. Every command runs it.
 
 Fix what it reports in files you wrote. Leave older problems alone unless [user] asks for a vault check or the Inbox is being filed; damage to Level 0 is reported at once. A rule that changes in these files changes in the script in the same turn.
 
@@ -80,7 +80,7 @@ Fix what it reports in files you wrote. Leave older problems alone unless [user]
 
 **The parts** are files in the folder, named after the project (`Atlas Design`). A part is made with `new-part`, links up to the project's file and carries the project's `status:`. Four have fixed names, and all but the first are made when there is something to put in them:
 
-- `<Project> Decisions`: every decision about the project, with its reason.
+- `<Project> Decisions`: every decision about the project, with its reason. When the project went on changing for more than three weeks after the newest one, add what was decided since, or ask; if nothing was, set the log's `updated:` to today.
 - `<Project> Notes`: what working on it taught, such as a mistake not to repeat or a quirk of its tools.
 - `<Project> History`: what was built or changed, and when.
 - `<Project> Sensitive`: every line of the project marked `**[sensitive]**`, with a pointer where it came from. Ordinary work does not open it.
@@ -113,7 +113,9 @@ What a project is, its Status, its open work and the words of an entry are yours
 
 ## 2.17 Without a shell
 
-**The folder can be read and written, but nothing can be run.** Read [[SECURITY]]'s *In short*, [[Inbox]], [[Noteboard]], [[Preferences]] and the registries' tables directly. Refuse every gated request, since the passphrase cannot be checked. Do by hand each step a command would do, and read a file again just before you write to it. Say in the last line of the reply that the check could not run, and leave an [[Inbox]] entry that names the files you wrote, so that the next chat with a shell checks them.
+**Files can be read and written here, but commands run only in a workspace of your own.** Copy the vault's root notes and Levels 0 to 2 into that workspace, keeping the folders, and run the tools there: `start`, the commands, the check, and `sec_check.py`, so that the passphrase works too. After a command, write back every file it changed or made, and nothing else; first make sure that the original did not change since you copied it. A file that a command moved is written at its new place, and [user] deletes the old one if you cannot. The copy is thrown away with the chat.
+
+**Files can be read and written, and nothing can be run anywhere.** Read [[SECURITY]]'s *In short*, [[Inbox]], [[Noteboard]], [[Preferences]] and the registries' tables directly. Refuse every gated request, since the passphrase cannot be checked. Do by hand each step a command would do, and read a file again just before you write to it. Say in the last line of the reply that the check could not run, and leave an [[Inbox]] entry that names the files you wrote, so that the next chat with a shell checks them.
 
 **The folder cannot be reached.** Say so once, with what would fix it. Work from the chat alone, promise no write, and do not speak as if you remembered anything. At the end, give [user] the few lines worth keeping, ready to paste onto the Noteboard. Refuse gated requests.
 

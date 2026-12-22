@@ -31,6 +31,7 @@ LIVE = ["*.md", "Level 0 - Router/*.md", "Level 1 - Topics/*.md", "Level 2 - Pro
 OLD = ["Level 4 - Outcache/*.md"]
 MAX_SECTIONS, MAX_HITS = 6, 60
 QUIET_DAYS = 30
+BEHIND_DAYS = 21     # a project that changed this long after its newest decision has fallen behind (2.11)
 STALE_DAYS, INBOX_FULL = 21, 8000   # as in vault_check.py; an Inbox longer than this shows its headings only
 GLANCE_WIDTH, GLANCE_ROWS = 110, 25  # the registries at a glance: characters per line, lines per registry
 
@@ -150,6 +151,17 @@ def last_change(project, files):
                     days.append(datetime.date.fromtimestamp(os.path.getmtime(mk)))
     return max(days) if days else None
 
+def decisions_behind(project, files):
+    """The newest day in a project's Decisions, when the project went on changing long after it; else None (2.11).
+    The log's updated: counts too: it is set to today when someone looked and nothing was missing."""
+    p = f"Level 2 - Projects/{project} - context/{project} Decisions.md"
+    if not os.path.exists(p):
+        return None
+    s = open(p, encoding="utf-8").read()
+    days = re.findall(r"(?m)^### (\d{4}-\d\d-\d\d)", s) + re.findall(r"(?m)^updated:[ \t]*(\d{4}-\d\d-\d\d)", s)[:1]
+    newest, seen = max(map(datetime.date.fromisoformat, days), default=None), last_change(project, files)
+    return newest if newest and seen and (seen - newest).days > BEHIND_DAYS else None
+
 def body_of(p):
     """A note without its header block and its Related section."""
     s = open(p, encoding="utf-8").read()
@@ -195,7 +207,8 @@ def glance():
         tags = re.search(r"(?m)^tags:[ \t]*\[([^\]]*)\]", s)
         if not tags or "registry" not in tags.group(1):
             continue
-        b, rows = body_of(p), []
+        b, rows, only = body_of(p), [], []
+        by_name = re.search(r"(?m)^glance:[ \t]*names[ \t]*$", s[:s.find("\n---", 3)])   # its rows by name alone (2.7)
         b = re.sub(r"(?ms)^```.*?^```[ \t]*$", "", b)   # a template in a code block is not an entry
         lines = b.splitlines()
         for i, line in enumerate(lines):
@@ -207,6 +220,7 @@ def glance():
             first = re.sub(r"\[\[([^\]|]+)(\|[^\]]+)?\]\]", r"\1", cells[0])
             if not first or first.startswith("_("):
                 continue   # an empty registry's placeholder row
+            only.append(short(first))
             cells = [c for c in cells[1:] if c and not re.fullmatch(r"\[\[[^\]]+\]\]", c)]
             state = cells[0] if cells and len(cells[0]) <= 40 and len(cells) > 1 else ""
             what = max(cells[1:] if state else cells, key=len, default="")
@@ -218,7 +232,9 @@ def glance():
                 if not first.startswith("**Stage:**"):
                     continue   # the shelf's own sections (its vocabulary, what moved off it)
                 rows.append(short(head + ": " + first.replace("**Stage:**", "").strip()))
-        if rows:
+        if by_name and only:
+            out.append(f"{n}, by name (their state is in the file): " + ", ".join(only))
+        elif rows:
             more = len(rows) - GLANCE_ROWS
             out.append(f"{n}:\n" + "\n".join("  " + r for r in rows[:GLANCE_ROWS]) + (f"\n  … and {more} more" if more > 0 else ""))
     if out:
@@ -257,15 +273,19 @@ def cmd_start():
             print("Noteboard: empty.")
     preferences()
     glance()
-    old, quiet = [], []
+    old, quiet, behind = [], [], []
     for q in paths(["Level 2 - Projects/*.md"]):
         t = open(q, encoding="utf-8").read()
         if not re.search(r"(?m)^status:[ \t]*active[ \t]*$", t):
             continue
-        seen = last_change(name(q), [q] + paths([q[:-3] + " - context/*.md"]))
+        own = [q] + paths([q[:-3] + " - context/*.md"])
+        seen = last_change(name(q), own)
         if seen and (datetime.date.today() - seen).days > QUIET_DAYS:
             quiet.append(f'  vault_do.py pause "{name(q)}"     (no change since {seen})')
             continue
+        newest = decisions_behind(name(q), own)
+        if newest:
+            behind.append(f"  {name(q)}: changed on {seen}, its Decisions stop at {newest}")
         st = re.search(r"(?ms)^## Status[ \t]*\n(.*?)(?=^## |\Z)", t)
         day = re.search(r"As of (\d{4}-\d\d-\d\d)", st.group(1)) if st else None
         if not day:
@@ -280,6 +300,9 @@ def cmd_start():
     if old:
         print("\nOld Status: when the task touches one of these projects, refresh its Status or ask (2.11).")
         print("\n".join(old))
+    if behind:
+        print("\nDecisions behind: when the task touches one of these projects, add what was decided since, or ask (2.11).")
+        print("\n".join(behind))
 
 args = sys.argv[1:]
 try:

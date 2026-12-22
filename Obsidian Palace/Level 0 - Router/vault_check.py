@@ -15,6 +15,7 @@ CAP = {1: 16000, 2: 32000}   # state files, in characters (2.3)
 INBOX_MAX = 15               # entries before a flush is due (2.5)
 STALE_DAYS = 21              # an active project's Status older than this is flagged (2.11)
 QUIET_DAYS = 30              # an active project with no change for longer than this is to be paused (2.11)
+BEHIND_DAYS = 21             # a project that changed this long after its newest decision is flagged (2.11)
 FOLDER = {0: "Level 0 - Router", 1: "Level 1 - Topics", 2: "Level 2 - Projects",
           3: "Level 3 - Workbench", 4: "Level 4 - Outcache"}
 SUFFIX = " - context"        # a project's folder of parts (2.11)
@@ -75,6 +76,7 @@ def strip_code(s):
     return re.sub(r"`[^`\n]*`", "", s)
 
 today = datetime.date.today()
+touched = []                 # changed on disk later than updated: says
 for p, lvl in core.items():
     s = open(p, encoding="utf-8").read()
     if p == BOARD:
@@ -113,7 +115,7 @@ for p, lvl in core.items():
                 bad(p, f"updated: {fm['updated']} is in the future")
             changed = datetime.date.fromtimestamp(os.path.getmtime(p))
             if p != BOARD and changed > dates["updated"] + datetime.timedelta(days=1):
-                bad(p, f"changed on {changed} but updated: says {fm['updated']}")
+                touched.append((p, f"changed on {changed} but updated: says {fm['updated']}"))
     # 2.1: links
     plain = strip_code(s)
     found = []
@@ -137,6 +139,11 @@ for p, lvl in core.items():
     # 2.11: in Level 2 a marked line lives in the project's Sensitive part
     if lvl == 2 and MARK in plain and not (p in parts and name(p) == parts[p] + " Sensitive"):
         bad(p, "a line marked sensitive outside the project's Sensitive part (2.11)")
+
+# When a third of the vault looks changed at once, it was copied, unzipped or cloned: the dates on disk are the copy's, and say nothing.
+if len(touched) * 3 <= len(core):
+    for p, said in touched:
+        bad(p, said)
 
 # a heading named by a link or an embed must exist (2.14)
 by_name = {name(q).lower(): q for q in core}
@@ -165,6 +172,17 @@ def last_change(project, files):
                 if os.path.exists(mk):
                     days.append(datetime.date.fromtimestamp(os.path.getmtime(mk)))
     return max(days) if days else None
+
+def decisions_behind(project, files):
+    """The newest day in a project's Decisions, when the project went on changing long after it; else None (2.11).
+    The log's updated: counts too: it is set to today when someone looked and nothing was missing."""
+    p = f"Level 2 - Projects/{project} - context/{project} Decisions.md"
+    if not os.path.exists(p):
+        return None
+    s = open(p, encoding="utf-8").read()
+    days = re.findall(r"(?m)^### (\d{4}-\d\d-\d\d)", s) + re.findall(r"(?m)^updated:[ \t]*(\d{4}-\d\d-\d\d)", s)[:1]
+    newest, seen = max(map(datetime.date.fromisoformat, days), default=None), last_change(project, files)
+    return newest if newest and seen and (seen - newest).days > BEHIND_DAYS else None
 
 def linked_from(paths):
     return {t.lower() for p in paths for t in body_links.get(p, [])}
@@ -206,7 +224,11 @@ for p, lvl in core.items():
                 age = (today - datetime.date.fromisoformat(day.group(1))).days
                 if age > STALE_DAYS:
                     bad(p, f"its Status is {age} days old (as of {day.group(1)}): refresh it, or ask (2.11)")
-            seen_last = last_change(n, [p] + [q for q in parts if parts[q] == n])
+            own = [p] + [q for q in parts if parts[q] == n]
+            newest = decisions_behind(n, own)
+            if newest:
+                bad(p, f"it changed on {last_change(n, own)}, but its Decisions stop at {newest}: add what was decided since, or ask (2.11)")
+            seen_last = last_change(n, own)
             if seen_last and (today - seen_last).days > QUIET_DAYS:
                 bad(p, f'quiet for {(today - seen_last).days} days (last change {seen_last}): pause it with vault_do.py pause "{n}" and say so (2.11)')
 

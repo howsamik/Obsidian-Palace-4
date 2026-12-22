@@ -20,13 +20,13 @@ The first-run guide of Claude Prime | Obsidian Palace 4. It is in `Level 0 - Rou
 
 ## Steps
 
-- [ ] **1. Welcome.** Say in a few sentences what this is: a folder of plain text notes on their own computer that Claude reads at the start of every chat and writes back to, so that it remembers who they are, what they work on, what they decided and why. Setup takes about twenty minutes and can stop at any point. Ticking this box also tests that the folder can be written to; if it fails, help them connect the folder first.
+- [ ] **1. Welcome.** Say in a few sentences what this is: a folder of plain text notes on their own computer that Claude reads at the start of every chat and writes back to, so that it remembers who they are, what they work on, what they decided and why. Setup takes about twenty minutes and can stop at any point. Ticking this box also tests that the folder can be written to; if it fails, help them connect the folder first. Then run `vault_check.py`. If commands cannot be run in the folder, go on as [[PROTOCOL Additions]] §2.17 says, and tell them in one line that writing takes a little longer that way.
 
 - [ ] **2. Your name.** Ask what to call them, then put that name in place of `[user]` in every vault file with the command at the foot of this file. Ask them to replace `[user]` in the project's instructions in Claude themselves, since Claude cannot edit that field.
 
-- [ ] **3. The passphrase.** Explain the gate in [[SECURITY]]: some requests, such as "list everything you know about me", wait for a passphrase, so that someone else in their Claude account cannot simply ask for their data. It is a rule Claude follows and not a lock on the files. Let them choose a phrase of at least 20 letters and digits (spaces and punctuation are not counted, and a shorter phrase would never pass).
+- [ ] **3. The passphrase.** Explain the gate in [[SECURITY]]: some requests, such as "list everything you know about me", wait for a passphrase, so that someone else in their Claude account cannot simply ask for their data. It is a rule Claude follows and not a lock on the files. Let them choose a phrase of at least 20 letters and digits (spaces and punctuation are not counted, and a shorter phrase would never pass), and not one they use as a password anywhere.
   **Warn them before they type it:** write it down now, somewhere safe and away from the vault: on paper, or in a password manager. Never in a vault file, a note or a chat they keep. It cannot be recovered: the vault keeps only a check value, so neither Claude nor anyone else can read the phrase back, and a lost phrase means setting a new one at their own keyboard ([[Manual]]). Without it, every gated request is refused, their own questions about themselves included.
-  Then set it the way [[SECURITY]] says under *Not set yet*, and tell them that the phrase now stands in this chat's history, so deleting this chat afterwards is sensible. If they would rather not set one now, leave this step unticked, say that gated requests stay refused until one is set, and go on with step 4; every later chat asks once more, before anything else, until it is set.
+  Then set it the way [[SECURITY]] says under *Not set yet*, and tell them that the phrase now stands in this chat's history, so deleting this chat afterwards is sensible. If they would rather not set one now, leave this step unticked, say that gated requests stay refused until one is set, and go on with step 4; every later chat asks once more, before anything else, until it is set. Where nothing can be run at all, the phrase can be neither set nor checked: do the same, and say why.
 
 - [ ] **4. The levels.** Walk through the five levels with [[The Operator]] open, a sentence or two each. Explain the three kinds of file (`state` is overwritten, `log` only grows, `index` points at other files), and that nothing is deleted: it is retired to Level 4.
 
@@ -48,12 +48,13 @@ Run it from the vault's root, with their name in place of `THE NAME`:
 
 ```bash
 python3 - "THE NAME" <<'EOF'
-import glob, sys
-name = sys.argv[1]
+import datetime, glob, re, sys
+name, today = sys.argv[1], datetime.date.today().isoformat()
 for p in glob.glob("*.md") + glob.glob("Level */*.md"):
     s = open(p, encoding="utf-8").read()
     if "[user]" in s:
-        open(p, "w", encoding="utf-8", newline="").write(s.replace("[user]", name))
+        s = re.sub(r"(?m)^updated: .*$", "updated: " + today, s.replace("[user]", name), count=1)
+        open(p, "w", encoding="utf-8", newline="").write(s)
         print("named in", p)
 EOF
 ```

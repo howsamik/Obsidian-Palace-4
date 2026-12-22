@@ -33,7 +33,7 @@ Otherwise use it silently. Knowing that they are new to programming changes how 
 
 ## Writing
 
-What a later chat will need is written before this one ends. Changes are made with `vault_do.py`, after reading *In short* in [[PROTOCOL]]; for a change by hand, read all of [[PROTOCOL]]. [[PROTOCOL Additions]] holds the rules for special cases, read one section at a time: a new, split or retired file, a project's parts, and §2.17 for a chat with no shell, where these files are read directly.
+What a later chat will need is written before this one ends. When a piece of work is closed (a stage, a package, a release), the decisions in it go into the project's Decisions in that same chat. Changes are made with `vault_do.py`, after reading *In short* in [[PROTOCOL]]; for a change by hand, read all of [[PROTOCOL]]. [[PROTOCOL Additions]] holds the rules for special cases, read one section at a time: a new, split or retired file, a project's parts, and §2.17 for a chat that cannot run commands in this folder.
 
 **Every new file gets its row here, or in its registry, in the same turn.** A file with no row is never found again. The commands place the row themselves.
 

@@ -4,6 +4,8 @@ A memory vault for Claude, made by **@whysamik** (Instagram) · **@whysamik_** (
 
 Obsidian Palace gives Claude a long-term memory that you own. It is a folder of plain Markdown notes (text files with light formatting) on your own computer. Claude reads the notes at the start of every chat and writes what it learns back into them. Over time it knows who you are, what you are working on, what you have already decided and why, and how you like things done, without you explaining it again.
 
+**How it differs from Claude's built-in memory:** that one is a short profile Claude keeps for itself. This is a set of files you own, can open and can correct, with a history for every project: where it stands, what was decided and why. The two work side by side. Obsidian Palace works only while your computer is awake and the Claude desktop app is open, and it is a memory, not a planner: it has no reminders and no recurring tasks.
+
 This copy is blank. It has all the structure, rules and tools of version 4 and none of its maker's content. Wherever a file means you, it says `[user]`; the first chat puts your name there.
 
 ---
@@ -36,7 +38,7 @@ Obsidian Palace/           ← the vault: put this folder on your computer
 | **Obsidian** | Strongly recommended | [obsidian.md/download](https://obsidian.md/download) (free) | A note app for reading and editing the vault yourself. It understands the `[[links]]` between notes, and it is what makes the Home page show your projects live. |
 | **Git** | Optional | [git-scm.com](https://git-scm.com/downloads) | Version history (saved snapshots) for code projects in Level 3 |
 
-You do not need to install Python. The tools in Level 0 are run by Claude in its own workspace. Python on your computer is needed only if you want to run them yourself, or to set a new passphrase without typing it into a chat (the Manual shows how).
+You do not need to install Python. Claude runs the tools in Level 0 itself, in your folder where the chat allows that, or else on a copy in its own workspace, which is slower but does the same. Python on your computer is needed only if you want to run them yourself, or to set a new passphrase without typing it into a chat (the Manual shows how).
 
 ---
 
@@ -104,7 +106,7 @@ The last line is a style preference; change it to taste. If your Claude account 
 
 **Your three pages.** `Home` shows the open work of every project on one page, built from the projects' own files. `Manual` is the short guide. `Noteboard` is a scratch pad: write anything there in any form, and the next chat files each note where it belongs or asks you about it, tells you where each went, and wipes the board.
 
-**Projects.** A project is one file that says what it is, its status and its open work, plus a folder for the rest. Four files in that folder have fixed names: `Decisions` (what was decided and why), `Notes` (what went wrong and what was learned), `History` (what was built and when) and `Sensitive` (lines that must not travel). Claude opens a part only when its trigger matches. A project's Status carries its date, and Claude flags one older than three weeks. A project nobody has touched for 30 days is paused, keeps its place and files, and wakes when it is worked on again.
+**Projects.** A project is one file that says what it is, its status and its open work, plus a folder for the rest. Four files in that folder have fixed names: `Decisions` (what was decided and why), `Notes` (what went wrong and what was learned), `History` (what was built and when) and `Sensitive` (lines that must not travel). Claude opens a part only when its trigger matches. A project's Status carries its date, and Claude flags one older than three weeks, and a project that went on for three weeks after its last recorded decision. A project nobody has touched for 30 days is paused, keeps its place and files, and wakes when it is worked on again.
 
 **Every start.** Besides the map and a short summary of the security rules, each chat reads your Preferences and one line for each of your projects and ideas, so that every answer is shaped the way you like and can connect to your work without opening every file. Preferences for one kind of work are in Preferences Additions, opened when that work starts.
 
@@ -148,6 +150,7 @@ You can edit any note yourself in Obsidian. Keep the header block at the top and
 
 - **Claude can't see the files:** the desktop app must be open, the computer awake, and the folder connected to the chat.
 - **You renamed or moved the folder:** connect it to the chat again from its new place, and tell Claude, so that it repoints the paths inside the vault.
+- **Claude says it cannot run programs on your computer:** tell it to *"go on as PROTOCOL Additions §2.17 says"*. It then works on a copy and writes the changed files back.
 - **Claude ignores the rules or reads everything:** tell it to *"start from ROUTER"*. Check that the project instructions are pasted in full.
 - **Claude refuses a request and mentions the passphrase:** none is set yet, or the last match is more than five hours old. Finish step 3 of SETUP, or type the phrase when asked.
 - **Obsidian gets slow** after code projects arrive in Level 3: see `PROTOCOL Additions` §2.6.
