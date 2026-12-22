@@ -1,0 +1,4 @@
+# Python's cache, made when the tools are run
+__pycache__/
+# your own Obsidian settings, if you open this folder as a vault
+.obsidian/
