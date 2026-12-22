@@ -4,7 +4,7 @@ A memory vault for Claude, made by **@whysamik** (Instagram) · **@whysamik_** (
 
 Obsidian Palace gives Claude a long-term memory that you own. It is a folder of plain Markdown notes (text files with light formatting) on your own computer. Claude reads the notes at the start of every chat and writes what it learns back into them. Over time it knows who you are, what you are working on, what you have already decided and why, and how you like things done, without you explaining it again.
 
-**How it differs from Claude's built-in memory:** that one is a short profile Claude keeps for itself. This is a set of files you own, can open and can correct, with a history for every project: where it stands, what was decided and why. The two work side by side. Obsidian Palace works only while your computer is awake and the Claude desktop app is open, and it is a memory, not a planner: it has no reminders and no recurring tasks.
+**How it differs from Claude's built-in memory:** Claude also has a memory of its own, for your account and for each project, which you can read and edit in its settings. It works in the cloud and on every device, and for many people it is enough. Obsidian Palace is for those who want the files themselves on their own computer, a written record of every decision with its reason, and one memory across all their projects. The two work side by side. Obsidian Palace works only while your computer is awake and the Claude desktop app is open, and it is a memory, not a planner: it has no reminders and no recurring tasks.
 
 This copy is blank. It has all the structure, rules and tools of version 4 and none of its maker's content. Wherever a file means you, it says `[user]`; the first chat puts your name there.
 
