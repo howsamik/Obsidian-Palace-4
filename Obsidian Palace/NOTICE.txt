@@ -1,0 +1,25 @@
+Obsidian Palace 4
+Copyright (C) 2026 @whysamik
+Made by @whysamik (Instagram) · @whysamik_ (Discord)
+https://github.com/howsamik/Obsidian-Palace-4
+
+This work is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License, version 3, as published by the Free
+Software Foundation. It is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+FITNESS FOR A PARTICULAR PURPOSE. The full text of the licence is in the file
+LICENSE of the repository named above and at https://www.gnu.org/licenses/gpl-3.0.html.
+
+ADDED TERMS, under section 7 of the licence
+
+1. Credit. Every copy that is passed on, changed or not, keeps the first four
+   lines of this notice.
+
+2. Changed copies. A changed copy says that it was changed, and does not
+   present itself as the original.
+
+3. What you write is yours. As an additional permission, you may use, share and
+   license the notes and files that you or an AI model add to your vault, and
+   the blank notes once they are filled in, in any way you like. This permission
+   does not cover the rules and tools of the vault, or another vault system
+   made from them.

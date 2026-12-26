@@ -14,7 +14,7 @@ This copy is blank. It has all the structure, rules and tools of version 4 and n
 
 ```
 README.md                  ← this file (not part of the vault)
-LICENSE                    ← MIT licence
+LICENSE                    ← the licence, GPL-3.0
 Obsidian Palace/           ← the vault: put this folder on your computer
 ├── Home.md                ← your page: every project's open work, shown live
 ├── Manual.md              ← the short guide, written for you
@@ -160,4 +160,4 @@ You can edit any note yourself in Obsidian. Keep the header block at the top and
 
 ## Credit and licence
 
-Made by @whysamik (Instagram) · @whysamik_ (Discord). Released under the MIT licence: use it, change it, share it, and keep the credit line. See `LICENSE`. An independent project, not affiliated with Anthropic or Obsidian. *Claude* and *Obsidian* are the names of other companies' products, used here only to say what this works with.
+Made by @whysamik (Instagram) · @whysamik_ (Discord). Free and open source under the GNU General Public License, version 3 (GPL-3.0): use it, change it and pass it on. A copy you pass on, changed or not, keeps the credit, stays under this licence and comes with its readable files. What you write in your vault is yours. The full text is in `LICENSE`, and the added terms on credit and on what is yours are in [`Obsidian Palace/NOTICE.txt`](Obsidian%20Palace/NOTICE.txt). An independent project, not affiliated with Anthropic or Obsidian. *Claude* and *Obsidian* are the names of other companies' products, used here only to say what this works with.
